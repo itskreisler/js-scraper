@@ -1,0 +1,62 @@
+{
+  "name": "@kreisler/js-scraper",
+  "version": "1.0.0",
+  "description": "A powerful TypeScript/JavaScript web scraping library with JSDOM HTML parsing and Cloudflare bypass support",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "xtart": "npx -y tsx src/index.ts",
+    "watch": "tsup --entry.index src/index.ts --format esm --clean --watch --onSuccess \"node dist/index.js\"",
+    "build": "tsup --entry.index src/index.ts --format esm,cjs --dts --clean",
+    "test:esm": "tsup --entry.test src/index.ts --format esm --clean --onSuccess \"node dist/test.js\"",
+    "test:spec": "tsup test/test.spec.ts --format esm --clean --onSuccess \"cross-env NODE_ENV=test node --test dist/test.spec.js\"",
+    "publicar": "npm publish --access public"
+  },
+  "keywords": [
+    "scraper",
+    "scraping",
+    "web-scraper",
+    "html-parser",
+    "jsdom",
+    "cloudscraper",
+    "cloudflare",
+    "typescript",
+    "nodejs"
+  ],
+  "author": "kreisler",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itskreisler/js-scraper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/itskreisler/js-scraper/issues"
+  },
+  "homepage": "https://github.com/itskreisler/js-scraper#readme",
+  "dependencies": {
+    "cloudscraper": "^4.6.0",
+    "jsdom": "^29.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "@types/jsdom": "^28.0.0",
+    "@types/node": "latest",
+    "@types/promise": "^7.1.30",
+    "@types/request": "^2.48.13",
+    "@types/request-promise": "^4.1.51",
+    "cross-env": "latest",
+    "eslint": "latest",
+    "nodemon": "latest",
+    "ts-node": "latest",
+    "tsup": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "typescript-eslint": "latest"
+  }
+}
