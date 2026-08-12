@@ -1,12 +1,11 @@
 # @kreisler/js-scraper
 
-A powerful TypeScript/JavaScript web scraping library with JSDOM HTML parsing and Cloudflare bypass support.
+A powerful TypeScript/JavaScript web scraping library with Cloudflare bypass support.
 
 ## Features
 
 - 🚀 **Easy to use** - Simple API for web scraping
 - 🛡️ **Cloudflare bypass** - Built-in support for Cloudflare protection
-- 📄 **HTML Parsing** - JSDOM-based DOM manipulation with jQuery-like syntax
 - 🔄 **Automatic retries** - Configurable retry logic with exponential backoff
 - 📊 **Metadata extraction** - Get response metadata (status, headers, content type, size, response time)
 - 🎯 **TypeScript support** - Full TypeScript type definitions
@@ -24,19 +23,7 @@ pnpm add @kreisler/js-scraper
 
 ## Quick Start
 
-### Basic Scraping
-
-```typescript
-import { scrape } from '@kreisler/js-scraper'
-
-const dom = await scrape('https://example.com')
-
-// Extract elements
-const title = dom.$('title')?.textContent
-const paragraphs = dom.$$('p')
-```
-
-### With Metadata
+### Basic Scraping With Metadata
 
 ```typescript
 import { scrapeWithMetadata } from '@kreisler/js-scraper'
@@ -47,12 +34,13 @@ console.log(`Status: ${response.statusCode}`)
 console.log(`Content-Type: ${response.contentType}`)
 console.log(`Response Time: ${response.responseTime}ms`)
 console.log(`Content Size: ${response.size} bytes`)
+console.log(`Content: ${response.content}`)
 ```
 
 ### Advanced Usage
 
 ```typescript
-import { RequestService, jQuery } from '@kreisler/js-scraper'
+import { RequestService } from '@kreisler/js-scraper'
 
 // Custom options
 const html = await RequestService.fetchData({
@@ -65,51 +53,10 @@ const html = await RequestService.fetchData({
   }
 })
 
-// Parse HTML
-const dom = jQuery(html)
-
-// DOM manipulation
-const $ = dom.$  // querySelector
-const $$ = dom.$$ // querySelectorAll
-const title = dom.title
-const document = dom.document
-```
-
-### Utility Functions
-
-```typescript
-import { getTexts, getAttrs, getText, getAttr } from '@kreisler/js-scraper'
-
-const dom = await scrape('https://example.com')
-
-// Get text from single element
-const heading = getText(dom.$('h1'))
-
-// Get attribute from single element
-const link = getAttr(dom.$('a'), 'href')
-
-// Get text from multiple elements
-const paragraphs = getTexts(dom.$$('p'))
-
-// Get attributes from multiple elements
-const links = getAttrs(dom.$$('a'), 'href')
+console.log(html)
 ```
 
 ## API Reference
-
-### `scrape(url, options?)`
-
-Fetch and parse HTML content from a URL.
-
-**Parameters:**
-
-- `url` (string) - The URL to scrape
-- `options` (object, optional)
-  - `timeout` (number) - Request timeout in ms (default: 30000)
-  - `retries` (number) - Number of retry attempts (default: 3)
-  - `headers` (object) - Custom headers
-
-**Returns:** DOM object with jQuery-like syntax
 
 ### `scrapeWithMetadata(url, options?)`
 
@@ -131,7 +78,7 @@ Fetch content with metadata.
 - `size` (number) - Content size in bytes
 - `responseTime` (number) - Response time in ms
 
-### `ScraperService.fetchData(options)`
+### `RequestService.fetchData(options)`
 
 Low-level fetch with retry logic.
 
@@ -145,79 +92,24 @@ Low-level fetch with retry logic.
 
 **Returns:** Promise<string> - HTML content
 
-### `ScraperService.fetchWithMetadata(options)`
+### `RequestService.fetchWithMetadata(options)`
 
 Fetch with full metadata.
 
 **Returns:** Promise<ParsedResponse>
 
-### `jQuery(html)`
-
-Parse HTML string and return DOM object.
-
-**Returns:** DOM object with:
-
-- `$(selector)` - querySelector
-- `$$(selector)` - querySelectorAll
-- `document` - JSDOM document
-- `title` - Page title
-
-### Utility Functions
-
-- `getText(element)` - Get text content from element
-- `getAttr(element, attr)` - Get attribute from element
-- `getTexts(elements)` - Get text from multiple elements
-- `getAttrs(elements, attr)` - Get attributes from multiple elements
-
 ## Error Handling
 
 ```typescript
-import { scrape, FetchError } from '@kreisler/js-scraper'
+import { scrapeWithMetadata, FetchError } from '@kreisler/js-scraper'
 
 try {
-  const dom = await scrape('https://example.com')
+  const result = await scrapeWithMetadata('https://example.com')
 } catch (error) {
   if (error instanceof FetchError) {
     console.error(`Failed to fetch ${error.url}: ${error.message}`)
     console.error(`Status: ${error.statusCode}`)
   }
-}
-```
-
-## Examples
-
-### Scrape Product Information
-
-```typescript
-import { scrape, getTexts, getAttrs } from '@kreisler/js-scraper'
-
-async function scrapeProducts(url) {
-  const dom = await scrape(url)
-  
-  const products = dom.$$('.product-item')
-  
-  return Array.from(products).map(product => ({
-    name: product.querySelector('.name')?.textContent,
-    price: product.querySelector('.price')?.textContent,
-    link: product.querySelector('a')?.getAttribute('href')
-  }))
-}
-```
-
-### Scrape Data Table
-
-```typescript
-import { scrape } from '@kreisler/js-scraper'
-
-async function scrapeTable(url) {
-  const dom = await scrape(url)
-  
-  const rows = dom.$$('table tbody tr')
-  
-  return Array.from(rows).map(row => {
-    const cells = row.querySelectorAll('td')
-    return Array.from(cells).map(cell => cell.textContent)
-  })
 }
 ```
 
@@ -232,9 +124,9 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'
 ### Custom User-Agent
 
 ```typescript
-import { scrape } from '@kreisler/js-scraper'
+import { scrapeWithMetadata } from '@kreisler/js-scraper'
 
-const dom = await scrape('https://example.com', {
+const result = await scrapeWithMetadata('https://example.com', {
   headers: {
     'User-Agent': 'Custom User Agent'
   }

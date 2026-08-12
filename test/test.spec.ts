@@ -1,20 +1,21 @@
-// ━━ IMPORT MODULES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// » IMPORT NATIVE NODE MODULES
-
 import { describe, it } from 'node:test'
-
 import assert from 'node:assert'
+import { RequestService, scrapeWithMetadata } from '@/index'
 
-// » IMPORT MODULES
-import { jQuery } from '@/index'
+describe('Scraping Services', () => {
+    it('should fetch data from a URL using RequestService.fetchData', async () => {
+        const content = await RequestService.fetchData({
+            url: 'https://example.com',
+            retries: 2
+        })
+        assert.ok(content.includes('<title>Example Domain</title>'))
+    })
 
-// ━━ TEST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-describe('jQuery', () => {
-    it('should parse HTML and return a DOM object', () => {
-        const html = '<div><h1>Hello, World!</h1></div>'
-        const dom = jQuery(html)
-        assert.strictEqual(dom.$('h1')?.textContent, 'Hello, World!')
+    it('should fetch data with metadata using scrapeWithMetadata', async () => {
+        const result = await scrapeWithMetadata('https://example.com')
+        assert.strictEqual(result.statusCode, 200)
+        assert.ok(result.content.includes('<title>Example Domain</title>'))
+        assert.ok(result.size > 0)
+        assert.ok(result.responseTime > 0)
     })
 })
-
