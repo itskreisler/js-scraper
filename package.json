@@ -1,7 +1,7 @@
 {
   "name": "@kreisler/js-scraper",
-  "version": "1.0.0",
-  "description": "A powerful TypeScript/JavaScript web scraping library with Cloudflare bypass support",
+  "version": "2.0.0",
+  "description": "A lightweight TypeScript/JavaScript web scraping library with Cloudflare bypass support (no jsdom)",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
